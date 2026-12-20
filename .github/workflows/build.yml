@@ -9,12 +9,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Unzip and Build
         run: |
           unzip -o *.zip -d project
-          cd $(dirname $(find project -name gradlew | head -1))
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd project
+          gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: DynamicIsland-APK
