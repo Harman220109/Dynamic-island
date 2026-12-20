@@ -23,6 +23,7 @@ jobs:
         run: |
           unzip -o *.zip -d project
           cd project
+          sed -i 's/android:icon="[^"]*"//; s/android:roundIcon="[^"]*"//' app/src/main/AndroidManifest.xml
           gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
