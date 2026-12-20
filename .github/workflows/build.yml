@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -7,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,11 +25,44 @@ jobs:
         run: |
           unzip -o *.zip -d project
           cd project
+
           sed -i 's/android:icon="[^"]*"//; s/android:roundIcon="[^"]*"//' app/src/main/AndroidManifest.xml
+
+          mkdir -p app/src/main/res/drawable
+
+          cat > app/src/main/res/drawable/album_neon.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <corners android:radius="12dp"/>
+              <solid android:color="#4935A8"/>
+          </shape>
+          EOF
+
+          cat > app/src/main/res/drawable/album_lofi.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <corners android:radius="12dp"/>
+              <solid android:color="#287D78"/>
+          </shape>
+          EOF
+
+          cat > app/src/main/res/drawable/album_pop.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <corners android:radius="12dp"/>
+              <solid android:color="#B52F68"/>
+          </shape>
+          EOF
+
+          cat > app/src/main/res/drawable/caller_sarah.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <corners android:radius="12dp"/>
+              <solid android:color="#D58A63"/>
+          </shape>
+          EOF
+
           keytool -genkeypair -v -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
           gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: DynamicIsland-APK
-          path: "**/*.apk"
+          path: "project/**/*.apk"
